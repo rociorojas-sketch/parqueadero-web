@@ -1,0 +1,46 @@
+{% extends 'base.html' %}
+
+{% block title %}Iniciar sesión{% endblock %}
+
+{% block content %}
+<div class="card" style="max-width:500px; margin:40px auto;">
+    <h1>Iniciar sesión</h1>
+    <p style="color:#6b7280; margin-bottom:20px;">
+        Ingresa con tu usuario y contraseña para acceder al sistema.
+    </p>
+
+    {% if form.errors %}
+        <div style="
+            background:#fee2e2;
+            color:#991b1b;
+            padding:12px;
+            border-radius:8px;
+            margin-bottom:15px;
+            font-weight:bold;
+        ">
+            Usuario o contraseña incorrectos.
+        </div>
+    {% endif %}
+
+    <form method="post">
+        {% csrf_token %}
+
+        <label>Usuario</label><br>
+        <input type="text" name="username" required style="width:100%; padding:10px; margin:8px 0 15px 0;"><br>
+
+        <label>Contraseña</label><br>
+        <input type="password" name="password" required style="width:100%; padding:10px; margin:8px 0 15px 0;"><br>
+
+        <button type="submit" style="
+            background:#2563eb;
+            color:white;
+            padding:10px 16px;
+            border:none;
+            border-radius:8px;
+            font-weight:bold;
+        ">
+            Ingresar
+        </button>
+    </form>
+</div>
+{% endblock %}

@@ -1,0 +1,45 @@
+{% extends 'base.html' %}
+
+{% block title %}Usuarios{% endblock %}
+
+{% block content %}
+<div class="card">
+    <h1>Usuarios</h1>
+    <p style="color:#6b7280;">Administración de usuarios del sistema.</p>
+</div>
+
+<div class="card">
+    <table style="width:100%; border-collapse:collapse;">
+        <thead>
+            <tr style="background:#e5e7eb;">
+                <th style="padding:10px; border:1px solid #ccc;">Usuario</th>
+                <th style="padding:10px; border:1px solid #ccc;">Correo</th>
+                <th style="padding:10px; border:1px solid #ccc;">Rol</th>
+                <th style="padding:10px; border:1px solid #ccc;">Activo</th>
+                <th style="padding:10px; border:1px solid #ccc;">Acción</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for u in usuarios %}
+            <tr>
+                <td style="padding:10px; border:1px solid #ccc;">{{ u.username }}</td>
+                <td style="padding:10px; border:1px solid #ccc;">{{ u.email|default:"—" }}</td>
+                <td style="padding:10px; border:1px solid #ccc;">
+                    {% for g in u.groups.all %}
+                        {{ g.name }}{% if not forloop.last %}, {% endif %}
+                    {% empty %}
+                        Sin rol
+                    {% endfor %}
+                </td>
+                <td style="padding:10px; border:1px solid #ccc;">
+                    {% if u.is_active %}Sí{% else %}No{% endif %}
+                </td>
+                <td style="padding:10px; border:1px solid #ccc;">
+                    <a href="{% url 'editar_usuario' u.id %}">Editar</a>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

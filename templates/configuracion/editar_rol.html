@@ -1,0 +1,42 @@
+{% extends 'base.html' %}
+
+{% block title %}Editar Rol{% endblock %}
+
+{% block content %}
+<div class="card">
+    <h1>Editar Rol: {{ rol.name }}</h1>
+</div>
+
+<div class="card">
+    <form method="post">
+        {% csrf_token %}
+
+        <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap:10px;">
+            {% for permiso in permisos %}
+<label style="background:#f8fafc; border:1px solid #e5e7eb; padding:12px; border-radius:10px;">
+    <input type="checkbox" name="permisos" value="{{ permiso.id }}"
+        {% if permiso in rol.permissions.all %}checked{% endif %}>
+
+    {% if "Can add" in permiso.name %}
+        Crear {{ permiso.content_type.model }}
+    {% elif "Can change" in permiso.name %}
+        Editar {{ permiso.content_type.model }}
+    {% elif "Can delete" in permiso.name %}
+        Eliminar {{ permiso.content_type.model }}
+    {% elif "Can view" in permiso.name %}
+        Ver {{ permiso.content_type.model }}
+    {% else %}
+        {{ permiso.name }}
+    {% endif %}
+
+</label>
+{% endfor %}
+        </div>
+
+        <br>
+        <button type="submit" style="background:#2563eb; color:white; padding:10px 16px; border:none; border-radius:8px;">
+            Guardar permisos
+        </button>
+    </form>
+</div>
+{% endblock %}

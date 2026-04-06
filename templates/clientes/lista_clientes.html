@@ -1,0 +1,99 @@
+{% extends 'base.html' %}
+
+{% block title %}Clientes | Sistema de Parqueadero{% endblock %}
+
+{% block content %}
+
+<div class="card">
+    <h1>Gestión de Clientes</h1>
+    <p>Administra la información de los clientes registrados en el sistema.</p>
+
+    <a href="/clientes/crear/" style="
+        display:inline-block;
+        margin-top:10px;
+        background:#2563eb;
+        color:white;
+        padding:10px 15px;
+        border-radius:5px;
+        text-decoration:none;
+        font-weight:bold;
+    ">
+        + Nuevo Cliente
+    </a>
+</div>
+
+<div class="card">
+    <table style="width:100%; border-collapse: collapse; margin-top:10px;">
+        <thead>
+            <tr style="background-color: #e5e7eb;">
+                <th style="padding: 10px; border: 1px solid #ccc;">Nombre</th>
+                <th style="padding: 10px; border: 1px solid #ccc;">Documento</th>
+                <th style="padding: 10px; border: 1px solid #ccc;">Teléfono</th>
+                <th style="padding: 10px; border: 1px solid #ccc;">Correo</th>
+                <th style="padding: 10px; border: 1px solid #ccc; text-align:center;">Acciones</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            {% for cliente in clientes %}
+            <tr>
+                <td style="padding: 10px; border: 1px solid #ccc;">
+                    {{ cliente.nombre }}
+                </td>
+
+                <td style="padding: 10px; border: 1px solid #ccc;">
+                    {{ cliente.documento }}
+                </td>
+
+                <td style="padding: 10px; border: 1px solid #ccc;">
+                    {{ cliente.telefono }}
+                </td>
+
+                <td style="padding: 10px; border: 1px solid #ccc;">
+                    {{ cliente.correo }}
+                </td>
+
+                <td style="padding: 10px; border: 1px solid #ccc; text-align:center;">
+                    
+                    <!-- EDITAR -->
+                    <a href="/clientes/editar/{{ cliente.id }}/" style="
+                        color:#2563eb;
+                        text-decoration:none;
+                        font-weight:bold;
+                    ">
+                        Editar
+                    </a>
+
+                    |
+
+                    <!-- ELIMINAR (preparado para el siguiente paso) -->
+                    <a href="/clientes/eliminar/{{ cliente.id }}/" style="
+                        color:red;
+                        text-decoration:none;
+                        font-weight:bold;
+                    ">
+                        Eliminar
+                    </a>
+
+                </td>
+            </tr>
+
+            {% empty %}
+            <tr>
+                <td colspan="5" style="
+                    padding: 15px;
+                    border: 1px solid #ccc;
+                    text-align:center;
+                    color:#6b7280;
+                ">
+                    No hay clientes registrados
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+{% endblock %}
+
+

@@ -1,0 +1,38 @@
+{% extends 'base.html' %}
+
+{% block title %}Crear Tarifa{% endblock %}
+
+{% block content %}
+<div class="card">
+    <h1>Crear Tarifa</h1>
+
+    <form method="post">
+        {% csrf_token %}
+
+        <label>Tipo de vehículo</label><br>
+        <input type="text" name="tipo_vehiculo" required style="width:100%; padding:10px; margin:8px 0 15px 0;"><br>
+
+        <label>Tipo de cobro</label><br>
+        <select name="tipo_cobro" required style="width:100%; padding:10px; margin:8px 0 15px 0;">
+            <option value="MINUTO">Por minuto</option>
+            <option value="QUINCENAL">Quincenal</option>
+            <option value="MENSUAL">Mensual</option>
+        </select><br>
+
+        <label>Valor</label><br>
+        <input type="number" name="valor" step="0.01" required style="width:100%; padding:10px; margin:8px 0 15px 0;"><br>
+
+        <button type="submit" style="
+            background:#2563eb;
+            color:white;
+            padding:10px 16px;
+            border:none;
+            border-radius:8px;
+            font-weight:bold;
+        ">
+            Guardar
+        </button>
+    </form>
+</div>
+{% endblock %}
+

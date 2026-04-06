@@ -1,0 +1,177 @@
+{% extends 'base.html' %}
+
+{% block title %}Registros | Sistema de Parqueadero{% endblock %}
+
+{% block content %}
+<div class="card">
+    <h1>Gestión de Registros de Parqueo</h1>
+    <p>Controla las entradas, salidas y el estado de los vehículos dentro del parqueadero.</p>
+
+    <div style="display:flex; gap:12px; flex-wrap:wrap; margin-top:15px;">
+        <a href="{% url 'registrar_entrada' %}" style="
+            display:inline-block;
+            background:#2563eb;
+            color:white;
+            padding:10px 15px;
+            border-radius:8px;
+            text-decoration:none;
+            font-weight:bold;
+        ">
+            + Registrar Entrada
+        </a>
+    </div>
+</div>
+
+<div class="card">
+    <h3 style="margin-top:0;">Filtros de búsqueda</h3>
+
+    <form method="get" style="display:flex; gap:12px; flex-wrap:wrap; align-items:end;">
+        <div style="min-width:220px;">
+            <label>Placa del vehículo</label><br>
+            <input type="text" name="placa" value="{{ placa|default:'' }}" placeholder="Ej: ABC123"
+                   style="width:100%; padding:10px; margin-top:6px;">
+        </div>
+
+        <div style="min-width:220px;">
+            <label>Estado del registro</label><br>
+            <select name="estado" style="width:100%; padding:10px; margin-top:6px;">
+                <option value="">Todos</option>
+                <option value="ACTIVO" {% if estado == 'ACTIVO' %}selected{% endif %}>Activo</option>
+                <option value="FINALIZADO" {% if estado == 'FINALIZADO' %}selected{% endif %}>Finalizado</option>
+            </select>
+        </div>
+
+        <div>
+            <button type="submit" style="
+                background:#111827;
+                color:white;
+                padding:10px 16px;
+                border:none;
+                border-radius:8px;
+                font-weight:bold;
+                cursor:pointer;
+            ">
+                Filtrar
+            </button>
+        </div>
+
+        <div>
+            <a href="{% url 'lista_registros' %}" style="
+                display:inline-block;
+                background:#e5e7eb;
+                color:#111827;
+                padding:10px 16px;
+                border-radius:8px;
+                text-decoration:none;
+                font-weight:bold;
+            ">
+                Limpiar filtros
+            </a>
+        </div>
+    </form>
+</div>
+
+<div class="card">
+    <div style="overflow-x:auto;">
+        <table style="width:100%; border-collapse: collapse;">
+            <thead>
+                <tr style="background-color: #e5e7eb;">
+                    <th style="padding:10px; border:1px solid #ccc;">Placa</th>
+                    <th style="padding:10px; border:1px solid #ccc;">Cliente</th>
+                    <th style="padding:10px; border:1px solid #ccc;">Espacio</th>
+                    <th style="padding:10px; border:1px solid #ccc;">Tarifa aplicada</th>
+                    <th style="padding:10px; border:1px solid #ccc;">Fecha de entrada</th>
+                    <th style="padding:10px; border:1px solid #ccc;">Fecha de salida</th>
+                    <th style="padding:10px; border:1px solid #ccc;">Valor total</th>
+                    <th style="padding:10px; border:1px solid #ccc;">Estado</th>
+                    <th style="padding:10px; border:1px solid #ccc;">Acción</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for r in registros %}
+                <tr>
+                    <td style="padding:10px; border:1px solid #ccc;">
+                        {{ r.vehiculo.placa }}
+                    </td>
+
+                    <td style="padding:10px; border:1px solid #ccc;">
+                        {{ r.vehiculo.cliente.nombre }}
+                    </td>
+
+                    <td style="padding:10px; border:1px solid #ccc;">
+                        {{ r.espacio.numero|default:"—" }}
+                    </td>
+
+                    <td style="padding:10px; border:1px solid #ccc;">
+                        {% if r.tarifa %}
+                            {{ r.tarifa.tipo_cobro }} - ${{ r.tarifa.valor }}
+                        {% else %}
+                            —
+                        {% endif %}
+                    </td>
+
+                    <td style="padding:10px; border:1px solid #ccc;">
+                        {{ r.fecha_entrada|date:"d/m/Y H:i" }}
+                    </td>
+
+                    <td style="padding:10px; border:1px solid #ccc;">
+                        {% if r.fecha_salida %}
+                            {{ r.fecha_salida|date:"d/m/Y H:i" }}
+                        {% else %}
+                            —
+                        {% endif %}
+                    </td>
+
+                    <td style="padding:10px; border:1px solid #ccc;">
+                        {% if r.valor %}
+                            ${{ r.valor }}
+                        {% else %}
+                            —
+                        {% endif %}
+                    </td>
+
+                    <td style="padding:10px; border:1px solid #ccc;">
+                        {% if r.estado == 'ACTIVO' %}
+                            <span style="color:green; font-weight:bold;">En curso</span>
+                        {% else %}
+                            <span style="color:red; font-weight:bold;">Finalizado</span>
+                        {% endif %}
+                    </td>
+
+                    <td style="padding:10px; border:1px solid #ccc; text-align:center;">
+                        {% if r.estado == 'ACTIVO' %}
+                            <a href="{% url 'registrar_salida' r.id %}" style="
+                                background:#16a34a;
+                                color:white;
+                                padding:6px 10px;
+                                border-radius:6px;
+                                text-decoration:none;
+                                font-weight:bold;
+                            ">
+                                Registrar salida
+                            </a>
+                        {% else %}
+                            —
+                        {% endif %}
+                    </td>
+                </tr>
+
+                {% empty %}
+                <tr>
+                    <td colspan="9" style="
+                        padding:15px;
+                        border:1px solid #ccc;
+                        text-align:center;
+                        color:#6b7280;
+                    ">
+                        No hay registros de parqueo en el sistema
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}
+
+

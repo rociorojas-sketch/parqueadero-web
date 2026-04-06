@@ -1,0 +1,37 @@
+{% extends 'base.html' %}
+
+{% block title %}Editar Usuario{% endblock %}
+
+{% block content %}
+<div class="card">
+    <h1>Editar Usuario</h1>
+</div>
+
+<div class="card">
+    <form method="post">
+        {% csrf_token %}
+
+        <label>Usuario</label><br>
+        <input type="text" value="{{ usuario.username }}" disabled style="width:100%; padding:10px; margin:8px 0 15px 0;">
+
+        <label>Rol</label><br>
+        <select name="grupo" style="width:100%; padding:10px; margin:8px 0 15px 0;">
+            <option value="">Sin rol</option>
+            {% for grupo in grupos %}
+            <option value="{{ grupo.id }}" {% if grupo in usuario.groups.all %}selected{% endif %}>
+                {{ grupo.name }}
+            </option>
+            {% endfor %}
+        </select>
+
+        <label>
+            <input type="checkbox" name="is_active" {% if usuario.is_active %}checked{% endif %}>
+            Usuario activo
+        </label><br><br>
+
+        <button type="submit" style="background:#2563eb; color:white; padding:10px 16px; border:none; border-radius:8px;">
+            Guardar cambios
+        </button>
+    </form>
+</div>
+{% endblock %}

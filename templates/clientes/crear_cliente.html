@@ -1,0 +1,29 @@
+{% extends 'base.html' %}
+
+{% block title %}Nuevo Cliente{% endblock %}
+
+{% block content %}
+<div class="card">
+    <h1>Registrar Cliente</h1>
+
+    <form method="POST">
+        {% csrf_token %}
+
+        <label>Nombre:</label><br>
+        <input type="text" name="nombre" required><br><br>
+
+        <label>Documento:</label><br>
+        <input type="text" name="documento" required><br><br>
+
+        <label>Teléfono:</label><br>
+        <input type="text" name="telefono"><br><br>
+
+        <label>Correo:</label><br>
+        <input type="email" name="correo"><br><br>
+
+        <button type="submit">Guardar Cliente</button>
+    </form>
+</div>
+{% endblock %}
+
+

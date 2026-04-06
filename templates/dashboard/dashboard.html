@@ -1,0 +1,443 @@
+{% extends 'base.html' %}
+
+{% block title %}Dashboard | Sistema de Parqueadero{% endblock %}
+
+{% block content %}
+<div style="display:flex; flex-direction:column; gap:24px;">
+
+    <!-- ENCABEZADO COMERCIAL -->
+    <section style="
+        background: linear-gradient(135deg, #111827 0%, #1f2937 55%, #2563eb 100%);
+        border-radius: 18px;
+        padding: 28px;
+        color: white;
+        box-shadow: 0 10px 25px rgba(0,0,0,0.12);
+    ">
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:20px; flex-wrap:wrap;">
+            <div>
+                <p style="margin:0; font-size:14px; opacity:0.85; letter-spacing:0.4px;">
+                    PANEL EJECUTIVO
+                </p>
+                <h1 style="margin:8px 0 10px 0; font-size:32px; line-height:1.1; color:white;">
+                    Control inteligente del parqueadero
+                </h1>
+                <p style="margin:0; max-width:650px; color:rgba(255,255,255,0.88); font-size:15px;">
+                    Supervisa ocupación, movimientos e ingresos del día desde una vista clara, moderna y lista para operación real.
+                </p>
+            </div>
+
+            <div style="
+                background: rgba(255,255,255,0.08);
+                border: 1px solid rgba(255,255,255,0.15);
+                border-radius: 16px;
+                padding: 18px 20px;
+                min-width: 220px;
+                backdrop-filter: blur(8px);
+            ">
+                <p style="margin:0 0 6px 0; font-size:13px; color:rgba(255,255,255,0.8);">
+                    Estado operativo
+                </p>
+                <p style="margin:0; font-size:24px; font-weight:bold; color:white;">
+                    Activo
+                </p>
+                <p style="margin:8px 0 0 0; font-size:13px; color:rgba(255,255,255,0.78);">
+                    Monitoreo en tiempo real
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- KPIS -->
+    <section style="
+        display:grid;
+        grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+        gap:20px;
+    ">
+
+        <!-- Disponibles -->
+        <div style="
+            background:#ffffff;
+            border-radius:18px;
+            padding:22px;
+            box-shadow:0 8px 22px rgba(15,23,42,0.06);
+            border:1px solid #eef2f7;
+            position:relative;
+            overflow:hidden;
+        ">
+            <div style="
+                position:absolute;
+                top:0;
+                left:0;
+                width:100%;
+                height:5px;
+                background:linear-gradient(90deg, #16a34a, #4ade80);
+            "></div>
+
+            <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:14px;">
+                <div>
+                    <p style="margin:0; color:#6b7280; font-size:14px;">Espacios disponibles</p>
+                    <h2 style="margin:12px 0 0 0; font-size:34px; color:#111827;">{{ espacios_disponibles }}</h2>
+                    <p style="margin:10px 0 0 0; color:#16a34a; font-size:13px; font-weight:600;">
+                        Capacidad libre actual
+                    </p>
+                </div>
+
+                <div style="
+                    width:56px;
+                    height:56px;
+                    border-radius:16px;
+                    background:#ecfdf3;
+                    display:flex;
+                    align-items:center;
+                    justify-content:center;
+                ">
+                    <svg width="30" height="30" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <rect x="10" y="12" width="44" height="40" rx="10" fill="#16A34A"/>
+                        <path d="M22 33L29 40L43 24" stroke="white" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </div>
+            </div>
+        </div>
+
+        <!-- Ocupados -->
+        <div style="
+            background:#ffffff;
+            border-radius:18px;
+            padding:22px;
+            box-shadow:0 8px 22px rgba(15,23,42,0.06);
+            border:1px solid #eef2f7;
+            position:relative;
+            overflow:hidden;
+        ">
+            <div style="
+                position:absolute;
+                top:0;
+                left:0;
+                width:100%;
+                height:5px;
+                background:linear-gradient(90deg, #dc2626, #f87171);
+            "></div>
+
+            <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:14px;">
+                <div>
+                    <p style="margin:0; color:#6b7280; font-size:14px;">Espacios ocupados</p>
+                    <h2 style="margin:12px 0 0 0; font-size:34px; color:#111827;">{{ espacios_ocupados }}</h2>
+                    <p style="margin:10px 0 0 0; color:#dc2626; font-size:13px; font-weight:600;">
+                        Uso activo del parqueadero
+                    </p>
+                </div>
+
+                <div style="
+                    width:56px;
+                    height:56px;
+                    border-radius:16px;
+                    background:#fef2f2;
+                    display:flex;
+                    align-items:center;
+                    justify-content:center;
+                ">
+                    <svg width="30" height="30" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <rect x="8" y="14" width="48" height="36" rx="10" fill="#DC2626"/>
+                        <circle cx="22" cy="50" r="4" fill="#991B1B"/>
+                        <circle cx="42" cy="50" r="4" fill="#991B1B"/>
+                        <path d="M18 34H46" stroke="white" stroke-width="4" stroke-linecap="round"/>
+                    </svg>
+                </div>
+            </div>
+        </div>
+
+        <!-- Activos -->
+        <div style="
+            background:#ffffff;
+            border-radius:18px;
+            padding:22px;
+            box-shadow:0 8px 22px rgba(15,23,42,0.06);
+            border:1px solid #eef2f7;
+            position:relative;
+            overflow:hidden;
+        ">
+            <div style="
+                position:absolute;
+                top:0;
+                left:0;
+                width:100%;
+                height:5px;
+                background:linear-gradient(90deg, #2563eb, #60a5fa);
+            "></div>
+
+            <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:14px;">
+                <div>
+                    <p style="margin:0; color:#6b7280; font-size:14px;">Vehículos activos</p>
+                    <h2 style="margin:12px 0 0 0; font-size:34px; color:#111827;">{{ registros_activos }}</h2>
+                    <p style="margin:10px 0 0 0; color:#2563eb; font-size:13px; font-weight:600;">
+                        Entradas actualmente vigentes
+                    </p>
+                </div>
+
+                <div style="
+                    width:56px;
+                    height:56px;
+                    border-radius:16px;
+                    background:#eff6ff;
+                    display:flex;
+                    align-items:center;
+                    justify-content:center;
+                ">
+                    <svg width="30" height="30" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <rect x="10" y="18" width="44" height="24" rx="8" fill="#2563EB"/>
+                        <circle cx="22" cy="44" r="4" fill="#1D4ED8"/>
+                        <circle cx="42" cy="44" r="4" fill="#1D4ED8"/>
+                        <path d="M18 18L24 12H40L46 18" stroke="#93C5FD" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </div>
+            </div>
+        </div>
+
+        <!-- Ingresos -->
+        <div style="
+            background:#ffffff;
+            border-radius:18px;
+            padding:22px;
+            box-shadow:0 8px 22px rgba(15,23,42,0.06);
+            border:1px solid #eef2f7;
+            position:relative;
+            overflow:hidden;
+        ">
+            <div style="
+                position:absolute;
+                top:0;
+                left:0;
+                width:100%;
+                height:5px;
+                background:linear-gradient(90deg, #f59e0b, #facc15);
+            "></div>
+
+            <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:14px;">
+                <div>
+                    <p style="margin:0; color:#6b7280; font-size:14px;">Ingresos de hoy</p>
+                    <h2 style="margin:12px 0 0 0; font-size:34px; color:#111827;">${{ ingresos_hoy }}</h2>
+                    <p style="margin:10px 0 0 0; color:#d97706; font-size:13px; font-weight:600;">
+                        Recaudo diario acumulado
+                    </p>
+                </div>
+
+                <div style="
+                    width:56px;
+                    height:56px;
+                    border-radius:16px;
+                    background:#fff7ed;
+                    display:flex;
+                    align-items:center;
+                    justify-content:center;
+                ">
+                    <svg width="30" height="30" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <circle cx="32" cy="32" r="22" fill="#F59E0B"/>
+                        <path d="M32 20V44" stroke="white" stroke-width="4.5" stroke-linecap="round"/>
+                        <path d="M40 25C40 22.7909 36.4183 21 32 21C27.5817 21 24 22.7909 24 25C24 27.2091 27.5817 29 32 29C36.4183 29 40 30.7909 40 33C40 35.2091 36.4183 37 32 37C27.5817 37 24 35.2091 24 33" stroke="white" stroke-width="4" stroke-linecap="round"/>
+                    </svg>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ACCESOS + RESUMEN COMERCIAL -->
+    <section style="
+        display:grid;
+        grid-template-columns: 1.2fr 0.8fr;
+        gap:20px;
+    ">
+        <div style="
+            background:#ffffff;
+            border-radius:18px;
+            padding:24px;
+            box-shadow:0 8px 22px rgba(15,23,42,0.06);
+            border:1px solid #eef2f7;
+        ">
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:16px; flex-wrap:wrap;">
+                <div>
+                    <h2 style="margin:0 0 8px 0; color:#111827;">Accesos rápidos</h2>
+                    <p style="margin:0; color:#6b7280; font-size:14px;">
+                        Acciones principales para operar el sistema de forma ágil.
+                    </p>
+                </div>
+            </div>
+
+            <div style="display:flex; flex-wrap:wrap; gap:14px; margin-top:20px;">
+                <a href="{% url 'registrar_entrada' %}" style="
+                    background:linear-gradient(135deg, #2563eb, #1d4ed8);
+                    color:white;
+                    padding:13px 18px;
+                    border-radius:12px;
+                    text-decoration:none;
+                    font-weight:700;
+                    display:inline-block;
+                    box-shadow:0 8px 18px rgba(37,99,235,0.22);
+                ">
+                    + Registrar entrada
+                </a>
+
+                <a href="{% url 'lista_registros' %}" style="
+                    background:#111827;
+                    color:white;
+                    padding:13px 18px;
+                    border-radius:12px;
+                    text-decoration:none;
+                    font-weight:700;
+                    display:inline-block;
+                ">
+                    Ver registros
+                </a>
+
+                <a href="{% url 'lista_espacios' %}" style="
+                    background:#16a34a;
+                    color:white;
+                    padding:13px 18px;
+                    border-radius:12px;
+                    text-decoration:none;
+                    font-weight:700;
+                    display:inline-block;
+                ">
+                    Ver espacios
+                </a>
+
+                <a href="{% url 'lista_vehiculos' %}" style="
+                    background:#f59e0b;
+                    color:white;
+                    padding:13px 18px;
+                    border-radius:12px;
+                    text-decoration:none;
+                    font-weight:700;
+                    display:inline-block;
+                ">
+                    Ver vehículos
+                </a>
+            </div>
+        </div>
+
+        <div style="
+            background:linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
+            border-radius:18px;
+            padding:24px;
+            box-shadow:0 8px 22px rgba(15,23,42,0.06);
+            border:1px solid #eef2f7;
+        ">
+            <h2 style="margin:0 0 12px 0; color:#111827;">Resumen ejecutivo</h2>
+            <div style="display:flex; flex-direction:column; gap:12px;">
+                <div style="display:flex; justify-content:space-between; padding:10px 0; border-bottom:1px solid #edf2f7;">
+                    <span style="color:#6b7280;">Capacidad libre</span>
+                    <strong style="color:#111827;">{{ espacios_disponibles }}</strong>
+                </div>
+                <div style="display:flex; justify-content:space-between; padding:10px 0; border-bottom:1px solid #edf2f7;">
+                    <span style="color:#6b7280;">Operación activa</span>
+                    <strong style="color:#111827;">{{ registros_activos }}</strong>
+                </div>
+                <div style="display:flex; justify-content:space-between; padding:10px 0; border-bottom:1px solid #edf2f7;">
+                    <span style="color:#6b7280;">Ocupación actual</span>
+                    <strong style="color:#111827;">{{ espacios_ocupados }}</strong>
+                </div>
+                <div style="display:flex; justify-content:space-between; padding:10px 0;">
+                    <span style="color:#6b7280;">Ingresos del día</span>
+                    <strong style="color:#111827;">${{ ingresos_hoy }}</strong>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ULTIMOS MOVIMIENTOS -->
+    <section style="
+        background:#ffffff;
+        border-radius:18px;
+        padding:24px;
+        box-shadow:0 8px 22px rgba(15,23,42,0.06);
+        border:1px solid #eef2f7;
+    ">
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:16px; flex-wrap:wrap; margin-bottom:16px;">
+            <div>
+                <h2 style="margin:0 0 6px 0; color:#111827;">Actividad reciente</h2>
+                <p style="margin:0; color:#6b7280; font-size:14px;">
+                    Últimos movimientos registrados dentro del sistema.
+                </p>
+            </div>
+
+            <a href="{% url 'lista_registros' %}" style="
+                color:#2563eb;
+                text-decoration:none;
+                font-weight:700;
+                font-size:14px;
+            ">
+                Ver todos →
+            </a>
+        </div>
+
+        <div style="overflow-x:auto;">
+            <table style="width:100%; border-collapse: collapse;">
+                <thead>
+                    <tr style="background:#f8fafc;">
+                        <th style="padding:14px; border-bottom:1px solid #e5e7eb; text-align:left; color:#374151;">Placa</th>
+                        <th style="padding:14px; border-bottom:1px solid #e5e7eb; text-align:left; color:#374151;">Cliente</th>
+                        <th style="padding:14px; border-bottom:1px solid #e5e7eb; text-align:left; color:#374151;">Espacio</th>
+                        <th style="padding:14px; border-bottom:1px solid #e5e7eb; text-align:left; color:#374151;">Entrada</th>
+                        <th style="padding:14px; border-bottom:1px solid #e5e7eb; text-align:left; color:#374151;">Estado</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for r in ultimos_registros %}
+                    <tr>
+                        <td style="padding:14px; border-bottom:1px solid #eef2f7; font-weight:600; color:#111827;">
+                            {{ r.vehiculo.placa }}
+                        </td>
+                        <td style="padding:14px; border-bottom:1px solid #eef2f7; color:#4b5563;">
+                            {{ r.vehiculo.cliente.nombre }}
+                        </td>
+                        <td style="padding:14px; border-bottom:1px solid #eef2f7; color:#4b5563;">
+                            {{ r.espacio.numero|default:"—" }}
+                        </td>
+                        <td style="padding:14px; border-bottom:1px solid #eef2f7; color:#4b5563;">
+                            {{ r.fecha_entrada|date:"d/m/Y H:i" }}
+                        </td>
+                        <td style="padding:14px; border-bottom:1px solid #eef2f7;">
+                            {% if r.estado == 'ACTIVO' %}
+                                <span style="
+                                    display:inline-block;
+                                    background:#ecfdf3;
+                                    color:#15803d;
+                                    padding:6px 10px;
+                                    border-radius:999px;
+                                    font-size:12px;
+                                    font-weight:700;
+                                ">
+                                    ACTIVO
+                                </span>
+                            {% else %}
+                                <span style="
+                                    display:inline-block;
+                                    background:#f3f4f6;
+                                    color:#4b5563;
+                                    padding:6px 10px;
+                                    border-radius:999px;
+                                    font-size:12px;
+                                    font-weight:700;
+                                ">
+                                    FINALIZADO
+                                </span>
+                            {% endif %}
+                        </td>
+                    </tr>
+                    {% empty %}
+                    <tr>
+                        <td colspan="5" style="padding:18px; text-align:center; color:#6b7280;">
+                            No hay movimientos recientes
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </section>
+</div>
+{% endblock %}
+
+
+
+
+

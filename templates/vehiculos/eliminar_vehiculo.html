@@ -1,0 +1,26 @@
+{% extends 'base.html' %}
+
+{% block title %}Eliminar Vehículo{% endblock %}
+
+{% block content %}
+<div class="card">
+    <h1>Eliminar Vehículo</h1>
+
+    <p>¿Estás segura que deseas eliminar este vehículo?</p>
+
+    <ul>
+        <li><strong>Placa:</strong> {{ vehiculo.placa }}</li>
+        <li><strong>Cliente:</strong> {{ vehiculo.cliente.nombre }}</li>
+    </ul>
+
+    <form method="POST">
+        {% csrf_token %}
+        <button type="submit" style="background:red; color:white; padding:10px; border:none;">
+            Sí, eliminar
+        </button>
+    </form>
+
+    <br>
+    <a href="/vehiculos/">Cancelar</a>
+</div>
+{% endblock %}

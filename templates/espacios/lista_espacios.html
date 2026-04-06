@@ -1,0 +1,55 @@
+{% extends 'base.html' %}
+
+{% block title %}Espacios | Sistema de Parqueadero{% endblock %}
+
+{% block content %}
+<div class="card">
+    <h1>Gestión de Espacios</h1>
+    <p>Consulta en tiempo real la disponibilidad y el tipo de cada espacio del parqueadero.</p>
+</div>
+
+<div class="card">
+    <table style="width:100%; border-collapse: collapse;">
+        <thead>
+            <tr style="background-color: #e5e7eb;">
+                <th style="padding:10px; border:1px solid #ccc;">Número de espacio</th>
+                <th style="padding:10px; border:1px solid #ccc;">Tipo de vehículo</th>
+                <th style="padding:10px; border:1px solid #ccc;">Estado</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for espacio in espacios %}
+            <tr>
+                <td style="padding:10px; border:1px solid #ccc;">
+                    {{ espacio.numero }}
+                </td>
+
+                <td style="padding:10px; border:1px solid #ccc;">
+                    {{ espacio.tipo_vehiculo }}
+                </td>
+
+                <td style="padding:10px; border:1px solid #ccc;">
+                    {% if espacio.estado == 'DISPONIBLE' %}
+                        <span style="color:green; font-weight:bold;">Disponible</span>
+                    {% else %}
+                        <span style="color:red; font-weight:bold;">Ocupado</span>
+                    {% endif %}
+                </td>
+            </tr>
+
+            {% empty %}
+            <tr>
+                <td colspan="3" style="
+                    padding:15px;
+                    border:1px solid #ccc;
+                    text-align:center;
+                    color:#6b7280;
+                ">
+                    No hay espacios registrados en el sistema
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

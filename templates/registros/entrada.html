@@ -1,0 +1,58 @@
+{% extends 'base.html' %}
+
+{% block title %}Registrar Entrada{% endblock %}
+
+{% block content %}
+<div class="card">
+    <h1>Registrar Entrada</h1>
+
+    {% if error %}
+        <div style="
+            background:#fee2e2;
+            color:#991b1b;
+            padding:12px;
+            border-radius:6px;
+            margin-bottom:15px;
+            font-weight:bold;
+        ">
+            {{ error }}
+        </div>
+    {% endif %}
+
+    <form method="POST">
+        {% csrf_token %}
+
+        <label>Vehículo:</label><br>
+        <select name="vehiculo" required style="width:100%; padding:10px; margin:8px 0 15px 0;">
+            <option value="">Seleccione un vehículo</option>
+            {% for v in vehiculos %}
+            <option value="{{ v.id }}">
+                {{ v.placa }} - {{ v.cliente.nombre }} - {{ v.tipo_vehiculo }}
+            </option>
+            {% endfor %}
+        </select><br>
+
+        <label>Tarifa:</label><br>
+        <select name="tarifa" required style="width:100%; padding:10px; margin:8px 0 15px 0;">
+            <option value="">Seleccione una tarifa</option>
+            {% for t in tarifas %}
+            <option value="{{ t.id }}">
+                {{ t.tipo_vehiculo }} - {{ t.tipo_cobro }} - ${{ t.valor }}
+            </option>
+            {% endfor %}
+        </select><br>
+
+        <button type="submit" style="
+            background:#2563eb;
+            color:white;
+            padding:10px 16px;
+            border:none;
+            border-radius:8px;
+            font-weight:bold;
+        ">
+            Registrar Entrada
+        </button>
+    </form>
+</div>
+{% endblock %}
+

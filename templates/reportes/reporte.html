@@ -1,0 +1,135 @@
+{% extends 'base.html' %}
+
+{% block title %}Reporte | Sistema{% endblock %}
+
+{% block content %}
+<div class="card">
+    <h1>Reporte del Sistema</h1>
+    <p style="color:#6b7280; margin-top:6px;">
+        Resumen general de ingresos y movimientos del parqueadero.
+    </p>
+</div>
+
+<div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap:20px; margin-bottom:20px;">
+
+    <div class="card" style="background:#ecfdf5;">
+        <h3>Ingresos Hoy</h3>
+        <h2 style="color:#16a34a;">${{ ingresos_hoy }}</h2>
+    </div>
+
+    <div class="card" style="background:#eff6ff;">
+        <h3>Ingresos Totales</h3>
+        <h2 style="color:#2563eb;">${{ ingresos_totales }}</h2>
+    </div>
+
+    <div class="card" style="background:#fef3c7;">
+        <h3>Total Registros</h3>
+        <h2>{{ total_registros }}</h2>
+    </div>
+
+    <div class="card" style="background:#dcfce7;">
+        <h3>Activos</h3>
+        <h2>{{ activos }}</h2>
+    </div>
+
+    <div class="card" style="background:#fee2e2;">
+        <h3>Finalizados</h3>
+        <h2>{{ finalizados }}</h2>
+    </div>
+</div>
+
+<div class="card">
+    <h2 style="margin-top:0;">Gráfica rápida</h2>
+
+    <div style="margin-top:20px;">
+        <div style="margin-bottom:16px;">
+            <div style="display:flex; justify-content:space-between; margin-bottom:6px;">
+                <span>Ingresos hoy</span>
+                <strong>${{ ingresos_hoy }}</strong>
+            </div>
+            <div style="background:#e5e7eb; border-radius:999px; height:18px; overflow:hidden;">
+                <div style="
+                    width:{% if ingresos_totales > 0 %}{% widthratio ingresos_hoy ingresos_totales 100 %}{% else %}0{% endif %}%;
+                    background:#16a34a;
+                    height:18px;
+                    border-radius:999px;
+                "></div>
+            </div>
+        </div>
+
+        <div style="margin-bottom:16px;">
+            <div style="display:flex; justify-content:space-between; margin-bottom:6px;">
+                <span>Registros activos</span>
+                <strong>{{ activos }}</strong>
+            </div>
+            <div style="background:#e5e7eb; border-radius:999px; height:18px; overflow:hidden;">
+                <div style="
+                    width:{% if total_registros > 0 %}{% widthratio activos total_registros 100 %}{% else %}0{% endif %}%;
+                    background:#2563eb;
+                    height:18px;
+                    border-radius:999px;
+                "></div>
+            </div>
+        </div>
+
+        <div>
+            <div style="display:flex; justify-content:space-between; margin-bottom:6px;">
+                <span>Registros finalizados</span>
+                <strong>{{ finalizados }}</strong>
+            </div>
+            <div style="background:#e5e7eb; border-radius:999px; height:18px; overflow:hidden;">
+                <div style="
+                    width:{% if total_registros > 0 %}{% widthratio finalizados total_registros 100 %}{% else %}0{% endif %}%;
+                    background:#dc2626;
+                    height:18px;
+                    border-radius:999px;
+                "></div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="card">
+    <h2 style="margin-top:0;">Últimos servicios finalizados</h2>
+
+    <div style="overflow-x:auto;">
+        <table style="width:100%; border-collapse:collapse;">
+            <thead>
+                <tr style="background:#e5e7eb;">
+                    <th style="padding:10px; border:1px solid #ccc;">Placa</th>
+                    <th style="padding:10px; border:1px solid #ccc;">Cliente</th>
+                    <th style="padding:10px; border:1px solid #ccc;">Tarifa</th>
+                    <th style="padding:10px; border:1px solid #ccc;">Salida</th>
+                    <th style="padding:10px; border:1px solid #ccc;">Valor</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for r in ultimos_finalizados %}
+                <tr>
+                    <td style="padding:10px; border:1px solid #ccc;">{{ r.vehiculo.placa }}</td>
+                    <td style="padding:10px; border:1px solid #ccc;">{{ r.vehiculo.cliente.nombre }}</td>
+                    <td style="padding:10px; border:1px solid #ccc;">
+                        {% if r.tarifa %}
+                            {{ r.tarifa.tipo_cobro }}
+                        {% else %}
+                            —
+                        {% endif %}
+                    </td>
+                    <td style="padding:10px; border:1px solid #ccc;">
+                        {{ r.fecha_salida|date:"d/m/Y H:i" }}
+                    </td>
+                    <td style="padding:10px; border:1px solid #ccc;">${{ r.valor }}</td>
+                </tr>
+                {% empty %}
+                <tr>
+                    <td colspan="5" style="padding:15px; text-align:center; border:1px solid #ccc; color:#6b7280;">
+                        No hay servicios finalizados aún.
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}
+

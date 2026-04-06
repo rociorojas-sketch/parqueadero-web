@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Sistema de Parqueadero{% endblock %}</title>
+
+    <style>
+        * { box-sizing: border-box; }
+
+        :root {
+            --bg: #f4f7fb;
+            --panel: #ffffff;
+            --text: #111827;
+            --muted: #6b7280;
+            --line: #e5e7eb;
+            --brand: #2563eb;
+            --brand-dark: #1d4ed8;
+            --sidebar-a: #111827;
+            --sidebar-b: #1f2937;
+        }
+
+        body {
+            margin: 0;
+            font-family: "Segoe UI", Arial, sans-serif;
+            background: linear-gradient(180deg, #f8fafc 0%, #eef2f7 100%);
+            color: var(--text);
+        }
+
+        .layout { min-height: 100vh; }
+
+        .sidebar {
+            width: 255px;
+            height: 100vh;
+            background: linear-gradient(180deg, var(--sidebar-a) 0%, var(--sidebar-b) 100%);
+            color: white;
+            position: fixed;
+            top: 0;
+            left: 0;
+            padding: 24px 14px 20px 14px;
+            overflow-y: auto;
+        }
+
+        .brand {
+            text-align: center;
+            margin-bottom: 28px;
+            padding-bottom: 18px;
+            border-bottom: 1px solid rgba(255,255,255,0.08);
+        }
+
+        .brand h2 { margin: 0; color: #fff; }
+        .brand p { margin: 6px 0 0 0; color: #9ca3af; font-size: 13px; }
+
+        .menu-title {
+            margin: 18px 12px 10px 12px;
+            font-size: 12px;
+            color: #9ca3af;
+            text-transform: uppercase;
+        }
+
+        .nav-link {
+            display: block;
+            color: #e5e7eb;
+            text-decoration: none;
+            padding: 12px 16px;
+            margin: 6px;
+            border-radius: 10px;
+        }
+
+        .nav-link:hover,
+        .nav-link.active {
+            background: rgba(255,255,255,0.08);
+            color: #fff;
+        }
+
+        .content {
+            padding: 28px;
+        }
+
+        .content.with-sidebar {
+            margin-left: 255px;
+        }
+
+        .card {
+            background: white;
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 20px;
+        }
+
+        .user-box {
+            margin: 20px 8px 10px 8px;
+            padding: 14px;
+            border-radius: 14px;
+            background: rgba(255,255,255,0.06);
+        }
+
+        .logout-btn {
+            width: 100%;
+            margin-top: 10px;
+            background: #dc2626;
+            color: white;
+            padding: 10px;
+            border: none;
+            border-radius: 10px;
+        }
+    </style>
+</head>
+
+<body>
+<div class="layout">
+
+{% if user.is_authenticated %}
+<aside class="sidebar">
+
+    <div class="brand">
+        <h2>Parkin Control</h2>
+        <p>Gestión de parqueadero</p>
+    </div>
+
+    <!-- 🔹 NAVEGACIÓN -->
+    <div class="menu-title">Navegación</div>
+
+    <a class="nav-link {% if request.path == '/' %}active{% endif %}" href="{% url 'inicio' %}">
+        Inicio
+    </a>
+
+    <a class="nav-link {% if '/registros/' in request.path %}active{% endif %}" href="{% url 'lista_registros' %}">
+        Registros
+    </a>
+
+    <a class="nav-link {% if '/espacios/' in request.path %}active{% endif %}" href="{% url 'lista_espacios' %}">
+        Espacios
+    </a>
+
+    <a class="nav-link {% if '/vehiculos/' in request.path %}active{% endif %}" href="{% url 'lista_vehiculos' %}">
+        Vehículos
+    </a>
+
+    <a class="nav-link {% if '/clientes/' in request.path %}active{% endif %}" href="{% url 'lista_clientes' %}">
+        Clientes
+    </a>
+
+    <!-- 🔒 SOLO ADMIN -->
+    {% if user.is_superuser %}
+    <a class="nav-link {% if '/tarifas/' in request.path %}active{% endif %}" href="{% url 'lista_tarifas' %}">
+        Tarifas
+    </a>
+
+    <a class="nav-link {% if '/reporte/' in request.path %}active{% endif %}" href="{% url 'reporte' %}">
+        Reporte
+    </a>
+    {% endif %}
+
+    <!-- ⚙️ CONFIGURACIÓN -->
+    {% if user.is_superuser %}
+    <div class="menu-title">Configuración</div>
+
+    <a class="nav-link {% if '/configuracion/usuarios/' in request.path %}active{% endif %}" href="{% url 'lista_usuarios' %}">
+        Usuarios
+    </a>
+
+    <a class="nav-link {% if '/configuracion/roles/' in request.path %}active{% endif %}" href="{% url 'lista_roles' %}">
+        Roles
+    </a>
+    {% endif %}
+
+    <!-- 👤 USUARIO -->
+    <div class="user-box">
+        <div style="font-size:13px; color:#9ca3af;">Usuario</div>
+        <div style="font-weight:bold; color:white;">{{ user.username }}</div>
+
+        <div style="margin-top:5px; font-size:12px;">
+            {% if user.is_superuser %}
+                Administrador
+            {% else %}
+                Operador
+            {% endif %}
+        </div>
+
+        <form method="post" action="{% url 'logout' %}">
+            {% csrf_token %}
+            <button type="submit" class="logout-btn">Cerrar sesión</button>
+        </form>
+    </div>
+
+</aside>
+{% endif %}
+
+<main class="content {% if user.is_authenticated %}with-sidebar{% endif %}">
+    {% block content %}{% endblock %}
+</main>
+
+</div>
+</body>
+</html>
+
+
+

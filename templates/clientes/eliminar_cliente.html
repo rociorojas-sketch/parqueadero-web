@@ -1,0 +1,27 @@
+{% extends 'base.html' %}
+
+{% block title %}Eliminar Cliente{% endblock %}
+
+{% block content %}
+<div class="card">
+    <h1>Eliminar Cliente</h1>
+
+    <p>¿Estás segura que deseas eliminar este cliente?</p>
+
+    <ul>
+        <li><strong>Nombre:</strong> {{ cliente.nombre }}</li>
+        <li><strong>Documento:</strong> {{ cliente.documento }}</li>
+    </ul>
+
+    <form method="POST">
+        {% csrf_token %}
+        <button type="submit" style="background:red; color:white; padding:10px; border:none;">
+            Sí, eliminar
+        </button>
+    </form>
+
+    <br>
+
+    <a href="/clientes/">Cancelar</a>
+</div>
+{% endblock %}

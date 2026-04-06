@@ -1,0 +1,134 @@
+{% extends 'base.html' %}
+
+{% block title %}Comprobante de Salida | Sistema de Parqueadero{% endblock %}
+
+{% block content %}
+<div class="card" style="max-width:900px; margin:0 auto;">
+    <div style="display:flex; justify-content:space-between; align-items:center; gap:20px; flex-wrap:wrap; margin-bottom:20px;">
+        <div>
+            <h1 style="margin:0 0 8px 0;">Comprobante de salida</h1>
+            <p style="margin:0; color:#6b7280;">
+                Resumen del servicio de parqueo finalizado.
+            </p>
+        </div>
+
+        <div style="
+            background:#ecfdf3;
+            color:#15803d;
+            border:1px solid #bbf7d0;
+            padding:10px 14px;
+            border-radius:999px;
+            font-weight:bold;
+        ">
+            Servicio finalizado
+        </div>
+    </div>
+
+    <div style="
+        display:grid;
+        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+        gap:16px;
+        margin-bottom:20px;
+    ">
+        <div style="background:#f8fafc; border:1px solid #e5e7eb; border-radius:14px; padding:16px;">
+            <p style="margin:0; color:#6b7280; font-size:13px;">Cliente</p>
+            <h3 style="margin:8px 0 0 0;">{{ registro.vehiculo.cliente.nombre }}</h3>
+        </div>
+
+        <div style="background:#f8fafc; border:1px solid #e5e7eb; border-radius:14px; padding:16px;">
+            <p style="margin:0; color:#6b7280; font-size:13px;">Vehículo</p>
+            <h3 style="margin:8px 0 0 0;">{{ registro.vehiculo.placa }}</h3>
+        </div>
+
+        <div style="background:#f8fafc; border:1px solid #e5e7eb; border-radius:14px; padding:16px;">
+            <p style="margin:0; color:#6b7280; font-size:13px;">Tipo de vehículo</p>
+            <h3 style="margin:8px 0 0 0;">{{ registro.vehiculo.tipo_vehiculo }}</h3>
+        </div>
+
+        <div style="background:#f8fafc; border:1px solid #e5e7eb; border-radius:14px; padding:16px;">
+            <p style="margin:0; color:#6b7280; font-size:13px;">Espacio</p>
+            <h3 style="margin:8px 0 0 0;">{{ registro.espacio.numero|default:"—" }}</h3>
+        </div>
+    </div>
+
+    <div style="overflow-x:auto; margin-bottom:20px;">
+        <table style="width:100%; border-collapse:collapse;">
+            <tbody>
+                <tr>
+                    <td style="padding:12px; border:1px solid #e5e7eb; background:#f8fafc; font-weight:bold;">Fecha de entrada</td>
+                    <td style="padding:12px; border:1px solid #e5e7eb;">{{ registro.fecha_entrada|date:"d/m/Y H:i" }}</td>
+                </tr>
+                <tr>
+                    <td style="padding:12px; border:1px solid #e5e7eb; background:#f8fafc; font-weight:bold;">Fecha de salida</td>
+                    <td style="padding:12px; border:1px solid #e5e7eb;">{{ registro.fecha_salida|date:"d/m/Y H:i" }}</td>
+                </tr>
+                <tr>
+                    <td style="padding:12px; border:1px solid #e5e7eb; background:#f8fafc; font-weight:bold;">Tiempo total</td>
+                    <td style="padding:12px; border:1px solid #e5e7eb;">
+                        {{ registro.fecha_entrada|timesince:registro.fecha_salida }}
+                    </td>
+                </tr>
+                <tr>
+                    <td style="padding:12px; border:1px solid #e5e7eb; background:#f8fafc; font-weight:bold;">Tipo de tarifa</td>
+                    <td style="padding:12px; border:1px solid #e5e7eb;">
+                        {{ registro.tarifa.tipo_cobro|default:"—" }}
+                    </td>
+                </tr>
+                <tr>
+                    <td style="padding:12px; border:1px solid #e5e7eb; background:#f8fafc; font-weight:bold;">Valor tarifa</td>
+                    <td style="padding:12px; border:1px solid #e5e7eb;">
+                        ${{ registro.tarifa.valor|default:"0.00" }}
+                    </td>
+                </tr>
+                <tr>
+                    <td style="padding:12px; border:1px solid #e5e7eb; background:#f8fafc; font-weight:bold;">Estado</td>
+                    <td style="padding:12px; border:1px solid #e5e7eb;">{{ registro.estado }}</td>
+                </tr>
+                <tr>
+                    <td style="padding:12px; border:1px solid #e5e7eb; background:#f8fafc; font-weight:bold;">Valor total</td>
+                    <td style="padding:12px; border:1px solid #e5e7eb; font-size:20px; font-weight:bold; color:#111827;">
+                        ${{ registro.valor }}
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <div style="
+        background:#f9fafb;
+        border:1px dashed #d1d5db;
+        border-radius:12px;
+        padding:16px;
+        margin-bottom:20px;
+        color:#374151;
+    ">
+        <strong>Observación:</strong>
+        El vehículo {{ registro.vehiculo.placa }} finalizó su servicio de parqueo correctamente y el espacio quedó disponible para un nuevo ingreso.
+    </div>
+
+    <div style="display:flex; gap:12px; flex-wrap:wrap;">
+        <a href="{% url 'lista_registros' %}" style="
+            background:#111827;
+            color:white;
+            padding:12px 18px;
+            border-radius:10px;
+            text-decoration:none;
+            font-weight:bold;
+        ">
+            Volver a registros
+        </a>
+
+        <a href="{% url 'registrar_entrada' %}" style="
+            background:#2563eb;
+            color:white;
+            padding:12px 18px;
+            border-radius:10px;
+            text-decoration:none;
+            font-weight:bold;
+        ">
+            Registrar nueva entrada
+        </a>
+    </div>
+</div>
+{% endblock %}
+

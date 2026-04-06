@@ -1,0 +1,24 @@
+{% extends 'base.html' %}
+
+{% block title %}Eliminar Tarifa{% endblock %}
+
+{% block content %}
+<div class="card">
+    <h1>Eliminar Tarifa</h1>
+    <p>¿Seguro que deseas eliminar la tarifa de <strong>{{ tarifa.tipo_vehiculo }}</strong>?</p>
+
+    <form method="post">
+        {% csrf_token %}
+        <button type="submit" style="
+            background:#dc2626;
+            color:white;
+            padding:10px 16px;
+            border:none;
+            border-radius:8px;
+            font-weight:bold;
+        ">
+            Sí, eliminar
+        </button>
+    </form>
+</div>
+{% endblock %}

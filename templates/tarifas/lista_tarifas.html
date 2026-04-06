@@ -1,0 +1,108 @@
+{% extends 'base.html' %}
+
+{% block title %}Tarifas | Sistema de Parqueadero{% endblock %}
+
+{% block content %}
+<div class="card">
+    <h1>Gestión de Tarifas</h1>
+    <p>Administra las tarifas aplicables según el tipo de vehículo y modalidad de cobro.</p>
+
+    {% if perms.parqueadero.add_tarifa %}
+    <a href="{% url 'crear_tarifa' %}" style="
+        display:inline-block;
+        margin-top:10px;
+        background:#2563eb;
+        color:white;
+        padding:10px 15px;
+        border-radius:8px;
+        text-decoration:none;
+        font-weight:bold;
+    ">
+        + Registrar Tarifa
+    </a>
+    {% endif %}
+</div>
+
+<div class="card">
+    <table style="width:100%; border-collapse:collapse;">
+        <thead>
+            <tr style="background:#e5e7eb;">
+                <th style="padding:10px; border:1px solid #ccc;">Tipo de vehículo</th>
+                <th style="padding:10px; border:1px solid #ccc;">Modalidad de cobro</th>
+                <th style="padding:10px; border:1px solid #ccc;">Valor</th>
+                <th style="padding:10px; border:1px solid #ccc;">Acciones</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for tarifa in tarifas %}
+            <tr>
+                <td style="padding:10px; border:1px solid #ccc;">
+                    {{ tarifa.tipo_vehiculo }}
+                </td>
+
+                <td style="padding:10px; border:1px solid #ccc;">
+                    {% if tarifa.tipo_cobro == 'MINUTO' %}
+                        Por minuto
+                    {% elif tarifa.tipo_cobro == 'QUINCENAL' %}
+                        Quincenal
+                    {% elif tarifa.tipo_cobro == 'MENSUAL' %}
+                        Mensual
+                    {% else %}
+                        {{ tarifa.tipo_cobro }}
+                    {% endif %}
+                </td>
+
+                <td style="padding:10px; border:1px solid #ccc;">
+                    ${{ tarifa.valor }}
+                </td>
+
+                <td style="padding:10px; border:1px solid #ccc; text-align:center;">
+                    {% if perms.parqueadero.change_tarifa %}
+                    <a href="{% url 'editar_tarifa' tarifa.id %}" style="
+                        color:#2563eb;
+                        text-decoration:none;
+                        font-weight:bold;
+                    ">
+                        Editar
+                    </a>
+                    {% endif %}
+
+                    {% if perms.parqueadero.change_tarifa and perms.parqueadero.delete_tarifa %}
+                        |
+                    {% endif %}
+
+                    {% if perms.parqueadero.delete_tarifa %}
+                    <a href="{% url 'eliminar_tarifa' tarifa.id %}" style="
+                        color:red;
+                        text-decoration:none;
+                        font-weight:bold;
+                    ">
+                        Eliminar
+                    </a>
+                    {% endif %}
+
+                    {% if not perms.parqueadero.change_tarifa and not perms.parqueadero.delete_tarifa %}
+                        —
+                    {% endif %}
+                </td>
+            </tr>
+            {% empty %}
+            <tr>
+                <td colspan="4" style="
+                    padding:15px;
+                    text-align:center;
+                    color:#6b7280;
+                    border:1px solid #ccc;
+                ">
+                    No hay tarifas registradas en el sistema
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}
+
+
+
+
