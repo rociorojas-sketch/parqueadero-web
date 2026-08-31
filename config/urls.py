@@ -6,4 +6,7 @@ urlpatterns = [
 
     # Rutas principales del sistema
     path('', include('parqueadero.urls')),
+
+    # API REST
+    path('api/', include('parqueadero.api_urls')),
 ]

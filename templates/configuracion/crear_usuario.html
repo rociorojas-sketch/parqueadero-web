@@ -1,0 +1,372 @@
+{% extends 'base.html' %}
+
+{% block title %}Crear usuario{% endblock %}
+
+{% block content %}
+
+<div class="card" style="max-width:650px; margin:30px auto;">
+
+    <!-- =========================
+         ENCABEZADO
+         ========================= -->
+
+    <h1>Crear usuario</h1>
+
+    <p style="
+        color:#6b7280;
+        margin-bottom:25px;
+    ">
+        Registra un nuevo usuario para acceder al sistema
+        de gestión del parqueadero.
+    </p>
+
+
+    <!-- =========================
+         MENSAJES DE ERROR
+         ========================= -->
+
+    {% if errores %}
+
+        <div style="
+            background:#fee2e2;
+            color:#991b1b;
+            padding:15px;
+            border-radius:8px;
+            margin-bottom:20px;
+            border:1px solid #fecaca;
+        ">
+
+            <strong>
+                No se pudo crear el usuario:
+            </strong>
+
+            <ul style="
+                margin-top:10px;
+                margin-bottom:0;
+                padding-left:20px;
+            ">
+
+                {% for error in errores %}
+
+                    <li style="margin-bottom:5px;">
+                        {{ error }}
+                    </li>
+
+                {% endfor %}
+
+            </ul>
+
+        </div>
+
+    {% endif %}
+
+
+    <!-- =========================
+         FORMULARIO
+         ========================= -->
+
+    <form method="post">
+
+        {% csrf_token %}
+
+
+        <!-- =========================
+             NOMBRE DE USUARIO
+             ========================= -->
+
+        <div style="margin-bottom:18px;">
+
+            <label
+                for="username"
+                style="font-weight:bold;"
+            >
+                Nombre de usuario
+                <span style="color:#dc2626;">*</span>
+            </label>
+
+            <input
+                type="text"
+                id="username"
+                name="username"
+                value="{{ username|default:'' }}"
+                required
+                autocomplete="username"
+                placeholder="Ejemplo: juan_admin"
+                style="
+                    width:100%;
+                    padding:11px;
+                    margin-top:7px;
+                    border:1px solid #d1d5db;
+                    border-radius:8px;
+                    box-sizing:border-box;
+                "
+            >
+
+            <small style="
+                display:block;
+                color:#6b7280;
+                margin-top:5px;
+            ">
+                Este nombre será utilizado para iniciar sesión.
+            </small>
+
+        </div>
+
+
+        <!-- =========================
+             CORREO ELECTRÓNICO
+             ========================= -->
+
+        <div style="margin-bottom:18px;">
+
+            <label
+                for="email"
+                style="font-weight:bold;"
+            >
+                Correo electrónico
+                <span style="color:#dc2626;">*</span>
+            </label>
+
+            <input
+                type="email"
+                id="email"
+                name="email"
+                value="{{ email|default:'' }}"
+                required
+                autocomplete="email"
+                placeholder="ejemplo@correo.com"
+                style="
+                    width:100%;
+                    padding:11px;
+                    margin-top:7px;
+                    border:1px solid #d1d5db;
+                    border-radius:8px;
+                    box-sizing:border-box;
+                "
+            >
+
+            <small style="
+                display:block;
+                color:#6b7280;
+                margin-top:5px;
+            ">
+                Este correo podrá utilizarse para recuperar la contraseña.
+            </small>
+
+        </div>
+
+
+        <!-- =========================
+             ROL
+             ========================= -->
+
+        <div style="margin-bottom:18px;">
+
+            <label
+                for="grupo"
+                style="font-weight:bold;"
+            >
+                Rol
+                <span style="color:#dc2626;">*</span>
+            </label>
+
+            <select
+                id="grupo"
+                name="grupo"
+                required
+                style="
+                    width:100%;
+                    padding:11px;
+                    margin-top:7px;
+                    border:1px solid #d1d5db;
+                    border-radius:8px;
+                    box-sizing:border-box;
+                    background:white;
+                "
+            >
+
+                <option value="">
+                    Seleccione un rol
+                </option>
+
+                {% for grupo in grupos %}
+
+                    <option
+                        value="{{ grupo.id }}"
+                        {% if grupo_seleccionado == grupo.id|stringformat:"s" %}
+                            selected
+                        {% endif %}
+                    >
+                        {{ grupo.name }}
+                    </option>
+
+                {% empty %}
+
+                    <option value="">
+                        No hay roles disponibles
+                    </option>
+
+                {% endfor %}
+
+            </select>
+
+            <small style="
+                display:block;
+                color:#6b7280;
+                margin-top:5px;
+            ">
+                El rol determina los permisos que tendrá el usuario
+                dentro del sistema.
+            </small>
+
+        </div>
+
+
+        <!-- =========================
+             CONTRASEÑA
+             ========================= -->
+
+        <div style="margin-bottom:18px;">
+
+            <label
+                for="password"
+                style="font-weight:bold;"
+            >
+                Contraseña
+                <span style="color:#dc2626;">*</span>
+            </label>
+
+            <input
+                type="password"
+                id="password"
+                name="password"
+                required
+                autocomplete="new-password"
+                placeholder="Ingrese una contraseña segura"
+                style="
+                    width:100%;
+                    padding:11px;
+                    margin-top:7px;
+                    border:1px solid #d1d5db;
+                    border-radius:8px;
+                    box-sizing:border-box;
+                "
+            >
+
+            <small style="
+                display:block;
+                color:#6b7280;
+                margin-top:5px;
+            ">
+                La contraseña debe cumplir las reglas de seguridad
+                configuradas en Django.
+            </small>
+
+        </div>
+
+
+        <!-- =========================
+             CONFIRMAR CONTRASEÑA
+             ========================= -->
+
+        <div style="margin-bottom:25px;">
+
+            <label
+                for="password_confirm"
+                style="font-weight:bold;"
+            >
+                Confirmar contraseña
+                <span style="color:#dc2626;">*</span>
+            </label>
+
+            <input
+                type="password"
+                id="password_confirm"
+                name="password_confirm"
+                required
+                autocomplete="new-password"
+                placeholder="Repita la contraseña"
+                style="
+                    width:100%;
+                    padding:11px;
+                    margin-top:7px;
+                    border:1px solid #d1d5db;
+                    border-radius:8px;
+                    box-sizing:border-box;
+                "
+            >
+
+        </div>
+
+
+        <!-- =========================
+             INFORMACIÓN
+             ========================= -->
+
+        <div style="
+            background:#eff6ff;
+            color:#1e40af;
+            padding:12px 15px;
+            border-radius:8px;
+            margin-bottom:25px;
+            border:1px solid #dbeafe;
+            font-size:14px;
+        ">
+
+            <strong>Importante:</strong>
+
+            El usuario será creado como activo y tendrá
+            automáticamente los permisos correspondientes al
+            rol seleccionado.
+
+        </div>
+
+
+        <!-- =========================
+             BOTONES
+             ========================= -->
+
+        <div style="
+            display:flex;
+            gap:10px;
+            align-items:center;
+            flex-wrap:wrap;
+        ">
+
+            <button
+                type="submit"
+                style="
+                    background:#2563eb;
+                    color:white;
+                    padding:11px 18px;
+                    border:none;
+                    border-radius:8px;
+                    font-weight:bold;
+                    cursor:pointer;
+                "
+            >
+                Crear usuario
+            </button>
+
+
+            <a
+                href="{% url 'lista_usuarios' %}"
+                style="
+                    background:#e5e7eb;
+                    color:#374151;
+                    padding:11px 18px;
+                    border-radius:8px;
+                    text-decoration:none;
+                    font-weight:bold;
+                "
+            >
+                Cancelar
+            </a>
+
+        </div>
+
+    </form>
+
+</div>
+
+{% endblock %}

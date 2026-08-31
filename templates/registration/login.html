@@ -5,6 +5,7 @@
 {% block content %}
 <div class="card" style="max-width:500px; margin:40px auto;">
     <h1>Iniciar sesión</h1>
+
     <p style="color:#6b7280; margin-bottom:20px;">
         Ingresa con tu usuario y contraseña para acceder al sistema.
     </p>
@@ -26,10 +27,32 @@
         {% csrf_token %}
 
         <label>Usuario</label><br>
-        <input type="text" name="username" required style="width:100%; padding:10px; margin:8px 0 15px 0;"><br>
+
+        <input
+            type="text"
+            name="username"
+            required
+            style="
+                width:100%;
+                padding:10px;
+                margin:8px 0 15px 0;
+                box-sizing:border-box;
+            "
+        >
 
         <label>Contraseña</label><br>
-        <input type="password" name="password" required style="width:100%; padding:10px; margin:8px 0 15px 0;"><br>
+
+        <input
+            type="password"
+            name="password"
+            required
+            style="
+                width:100%;
+                padding:10px;
+                margin:8px 0 15px 0;
+                box-sizing:border-box;
+            "
+        >
 
         <button type="submit" style="
             background:#2563eb;
@@ -38,9 +61,31 @@
             border:none;
             border-radius:8px;
             font-weight:bold;
+            cursor:pointer;
         ">
             Ingresar
         </button>
     </form>
+
+    <!-- Recuperación de contraseña -->
+    <div style="
+        margin-top:20px;
+        padding-top:15px;
+        border-top:1px solid #e5e7eb;
+        text-align:center;
+    ">
+        <a
+            href="{% url 'password_reset' %}"
+            style="
+                color:#2563eb;
+                text-decoration:none;
+                font-weight:bold;
+            "
+        >
+            ¿Olvidaste tu contraseña?
+        </a>
+    </div>
+
 </div>
 {% endblock %}
+
